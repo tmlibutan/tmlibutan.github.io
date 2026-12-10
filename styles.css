@@ -9,6 +9,26 @@ html {
     scroll-behavior: smooth;
 }
 
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 2000;
+    padding: 0.75rem 1rem;
+    background: #64ffda;
+    color: #0a192f;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+    outline: 2px solid #ccd6f6;
+    outline-offset: 3px;
+}
+
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
     line-height: 1.6;
@@ -127,8 +147,14 @@ body {
     transition: width 0.3s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link:focus-visible {
     color: #64ffda;
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid #64ffda;
+    outline-offset: 4px;
 }
 
 .nav-link:hover::before {
@@ -148,7 +174,8 @@ body {
     list-style: none;
     display: flex;
     gap: 1rem;
-    margin-top: auto;
+    margin-top: 1.25rem;
+    order: 2;
 }
 
 .social-link {
@@ -157,8 +184,14 @@ body {
     transition: color 0.3s ease;
 }
 
-.social-link:hover {
+.social-link:hover,
+.social-link:focus-visible {
     color: #64ffda;
+}
+
+.social-link:focus-visible {
+    outline: 2px solid #64ffda;
+    outline-offset: 4px;
 }
 
 /* Main Content */
@@ -262,9 +295,15 @@ body {
     font-size: 0.9rem;
 }
 
-.tab-button:hover {
+.tab-button:hover,
+.tab-button:focus-visible {
     color: #64ffda;
     background-color: rgba(100, 255, 218, 0.1);
+}
+
+.tab-button:focus-visible {
+    outline: 2px solid #64ffda;
+    outline-offset: -2px;
 }
 
 .tab-button.active {
@@ -289,6 +328,7 @@ body {
 
 .company {
     color: #64ffda;
+    white-space: nowrap;
 }
 
 .duration {
@@ -372,8 +412,14 @@ body {
     transition: color 0.3s ease;
 }
 
-.project-link:hover {
+.project-link:hover,
+.project-link:focus-visible {
     color: #64ffda;
+}
+
+.project-link:focus-visible {
+    outline: 2px solid #64ffda;
+    outline-offset: 3px;
 }
 
 .project-description {
@@ -450,21 +496,72 @@ body {
     }
 
     .sidebar {
-        position: fixed;
-        left: -300px;
+        position: sticky;
         top: 0;
-        width: 300px;
-        height: 100vh;
+        left: 0;
+        width: 100%;
+        height: auto;
+        max-height: 100vh;
         z-index: 1001;
-        transition: left 0.3s ease;
+        padding: 0.85rem 1.25rem 1rem;
+        border-bottom: 1px solid #233554;
+        overflow-y: auto;
     }
 
-    .sidebar.active {
-        left: 0;
+    .sidebar-content {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.75rem;
+        align-items: center;
+        height: auto;
+    }
+
+    .name {
+        grid-column: 2;
+        grid-row: 1;
+        margin-bottom: 0;
+        font-size: 1.35rem;
+    }
+
+    .title {
+        grid-column: 1 / -1;
+        margin: 0.35rem 0 0;
+    }
+
+    .sidebar-education,
+    .nav,
+    .social-links {
+        display: none;
+        grid-column: 1 / -1;
+    }
+
+    .sidebar.active .sidebar-education {
+        display: block;
+        margin-top: 0.9rem;
+    }
+
+    .sidebar.active .nav {
+        display: block;
+        margin: 0.75rem 0 0.25rem;
+    }
+
+    .sidebar.active .social-links {
+        display: flex;
+        margin-top: 0.75rem;
+    }
+
+    .resume-fab {
+        grid-column: 1 / -1;
+        margin-top: 0.85rem;
     }
 
     .main-content {
-        padding: 0 20px;
+        padding: 0 20px 2rem;
+    }
+
+    .section {
+        padding: 4.5rem 0;
+        scroll-margin-top: 7.5rem;
     }
 
     .experience-content {
@@ -498,19 +595,20 @@ body {
 
 /* Mobile Navigation Toggle Button */
 .nav-toggle {
-    position: fixed;
-    top: 20px;
-    left: 20px;
+    position: static;
     z-index: 1002;
-    background: #0a192f;
+    background: transparent;
     border: none;
     color: #64ffda;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.5rem;
     cursor: pointer;
     border-radius: 4px;
     display: none;
-    transition: all 0.3s ease;
+    align-items: center;
+    justify-content: center;
 }
 
 .nav-toggle:hover {
@@ -522,39 +620,22 @@ body {
     outline-offset: 2px;
 }
 
-/* Animations */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.fade-in-up {
-    animation: fadeInUp 0.6s ease-out;
-}
-
-/* Floating Resume Button */
+/* Resume link sits in the sidebar so it stays visible without covering the page */
 .resume-fab {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
+    position: static;
+    margin-top: auto;
+    order: 1;
+    align-self: flex-start;
     background-color: #64ffda;
     color: #0a192f;
     border-radius: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    padding: 0.875rem 1.5rem;
+    gap: 0.65rem;
+    padding: 0.7rem 1.15rem;
     text-decoration: none;
-    box-shadow: 0 4px 12px rgba(100, 255, 218, 0.3);
-    transition: all 0.3s ease;
-    z-index: 1000;
+    transition: background-color 0.3s ease, transform 0.3s ease;
     font-weight: 600;
     font-size: 0.95rem;
 }
@@ -569,8 +650,8 @@ body {
 }
 
 .resume-fab:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 6px 20px rgba(100, 255, 218, 0.5);
+    background-color: #8cffea;
+    transform: translateY(-2px);
 }
 
 .resume-fab:focus {
@@ -579,18 +660,35 @@ body {
 }
 
 @media (max-width: 768px) {
+    .nav-toggle {
+        display: inline-flex;
+        grid-column: 1;
+        grid-row: 1;
+    }
+
     .resume-fab {
-        bottom: 20px;
-        right: 20px;
-        padding: 0.75rem 1.25rem;
-        gap: 0.5rem;
+        margin-top: 0.85rem;
+        order: 1;
+        justify-self: start;
+        width: max-content;
+        max-width: 100%;
     }
-    
-    .resume-fab i {
-        font-size: 1.2rem;
+
+    .social-links {
+        margin-top: 0.75rem;
+        order: 2;
     }
-    
-    .resume-fab span {
-        font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

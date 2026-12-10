@@ -1,10 +1,10 @@
-# Marcus Libutan - DevOps Portfolio
+# Marcus Libutan
 
-My personal portfolio website showcasing my professional experience and projects.
+Personal site covering infrastructure work, experience, and projects.
 
 ## Live Site
 
-🌐 **[View Portfolio](https://tmlibutan.github.io/)**
+**[marcus.libutan.com](https://marcus.libutan.com/)**
 
 ## About
 

@@ -7,7 +7,13 @@
     <meta name="keywords" content="Infrastructure, Cloud Operations, AWS, Hyper-V, Active Directory, Python, PowerShell, Ansible, Automation, Endpoint Security">
     <meta name="author" content="Marcus Libutan">
     <title>Marcus Libutan - Infrastructure & Cloud Operations Engineer</title>
-    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="canonical" href="https://marcus.libutan.com/">
+    <meta name="theme-color" content="#0a192f">
+    <meta property="og:title" content="Marcus Libutan - Infrastructure & Cloud Operations Engineer">
+    <meta property="og:description" content="Marcus Libutan - Infrastructure & Cloud Operations Engineer. Hybrid cloud architecture, automation, and internal tooling.">
+    <meta property="og:url" content="https://marcus.libutan.com/">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -17,10 +23,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <!-- Main Container -->
     <div class="main-container">
         <!-- Left Sidebar -->
-        <header class="sidebar">
+        <header class="sidebar" id="sidebar">
             <div class="sidebar-content">
                 <h1 class="name">Marcus Libutan</h1>
                 <h2 class="title">Infrastructure & Automation Engineer</h2>
@@ -39,10 +46,15 @@
                 </nav>
 
                 <ul class="social-links" aria-label="Social media">
-                    <li><a href="https://github.com/tmlibutan" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a></li>
-                    <li><a href="https://www.linkedin.com/in/marcuslibutan/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a></li>
-                    <li><a href="mailto:tmlibutan@pm.me" class="social-link"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="https://github.com/tmlibutan" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/marcuslibutan/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+                    <li><a href="mailto:tmlibutan@pm.me" class="social-link" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
                 </ul>
+
+                <a href="resume.pdf" class="resume-fab" download aria-label="Download Resume">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    <span>Resume</span>
+                </a>
             </div>
         </header>
 
@@ -92,15 +104,15 @@
                     Where I've Worked
                 </h2>
                 <div class="experience-content">
-                    <div class="experience-tabs">
-                        <button class="tab-button active" data-tab="tab1">Current</button>
-                        <button class="tab-button" data-tab="tab2">Previous</button>
-                        <button class="tab-button" data-tab="tab3">Linksys</button>
+                    <div class="experience-tabs" role="tablist" aria-label="Work history">
+                        <button class="tab-button active" id="tab-btn-1" role="tab" aria-selected="true" aria-controls="tab1" data-tab="tab1">Current</button>
+                        <button class="tab-button" id="tab-btn-2" role="tab" aria-selected="false" aria-controls="tab2" data-tab="tab2">Previous</button>
+                        <button class="tab-button" id="tab-btn-3" role="tab" aria-selected="false" aria-controls="tab3" data-tab="tab3">Linksys</button>
                     </div>
                     <div class="experience-panels">
-                        <div class="tab-panel active" id="tab1">
+                        <div class="tab-panel active" id="tab1" role="tabpanel" aria-labelledby="tab-btn-1">
                             <h3>Lead Operations Engineer <span class="company">@ Rimrock Capital</span></h3>
-                            <p class="duration">Jan 2025 — Present · 1 yr 9 mos</p>
+                            <p class="duration">Jan 2025 — Present</p>
                             <ul class="experience-list">
                                 <li>Serve as the primary IT point of contact for C-Suite executives, handling priority troubleshooting, device setup and configuration, software installation and licensing, remote and travel connectivity, and email and calendar support.</li>
                                 <li>Built a Python-based operations bot integrated with Slack, enabling IT to execute commands across AD, AWS EC2, and office systems including account unlocks, instance management, and door access control from a single interface. Later migrated to a web GUI, broadening team accessibility.</li>
@@ -110,7 +122,7 @@
                                 <li>Consolidated the switching layer from 6 Cisco switches down to 2 Ubiquiti UniFi switches after migrating most infrastructure to the cloud, improving network visibility and simplifying on-prem management.</li>
                             </ul>
                         </div>
-                        <div class="tab-panel" id="tab2">
+                        <div class="tab-panel" id="tab2" role="tabpanel" aria-labelledby="tab-btn-2">
                             <h3>IT Operations Engineer <span class="company">@ Rimrock Capital</span></h3>
                             <p class="duration">Mar 2023 — Jan 2025 · 1 yr 11 mos</p>
                             <ul class="experience-list">
@@ -122,7 +134,7 @@
                                 <li>Managed Active Directory including OUs, GPOs, and Domain Controllers to keep identity management and policy enforcement centralized and consistent.</li>
                             </ul>
                         </div>
-                        <div class="tab-panel" id="tab3">
+                        <div class="tab-panel" id="tab3" role="tabpanel" aria-labelledby="tab-btn-3">
                             <h3>Product Support Engineer Intern <span class="company">@ Linksys</span></h3>
                             <p class="duration">May 2022 — Aug 2022 · 4 mos</p>
                             <ul class="experience-list">
@@ -167,8 +179,8 @@
                             <div class="project-header">
                                 <h3 class="project-title">Hackintosh Build - B365M/i39100F/RX590</h3>
                                 <div class="project-links">
-                                    <a href="https://github.com/tmlibutan/Hackintosh-B365M-i39100F-RX590" class="project-link" target="_blank" rel="noopener noreferrer">
-                                        <i class="fab fa-github"></i>
+                                    <a href="https://github.com/tmlibutan/Hackintosh-B365M-i39100F-RX590" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Hackintosh build on GitHub">
+                                        <i class="fab fa-github" aria-hidden="true"></i>
                                     </a>
                                 </div>
                             </div>
@@ -190,11 +202,11 @@
                             <div class="project-header">
                                 <h3 class="project-title">ProvisionMOD - AOSP for T769</h3>
                                 <div class="project-links">
-                                    <a href="https://github.com/LastBlazeDevs" class="project-link" target="_blank" rel="noopener noreferrer">
-                                        <i class="fab fa-github"></i>
+                                    <a href="https://github.com/LastBlazeDevs" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="LastBlazeDevs on GitHub">
+                                        <i class="fab fa-github" aria-hidden="true"></i>
                                     </a>
-                                    <a href="https://xdaforums.com/t/unofficial-final-provisionmod-4-1-2-updated-7-8-13.2243654/" class="project-link" target="_blank" rel="noopener noreferrer">
-                                        <i class="fas fa-external-link-alt"></i>
+                                    <a href="https://xdaforums.com/t/unofficial-final-provisionmod-4-1-2-updated-7-8-13.2243654/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="ProvisionMOD on XDA">
+                                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                                     </a>
                                 </div>
                             </div>
@@ -230,12 +242,6 @@
             </section>
         </main>
     </div>
-
-    <!-- Floating Resume Button -->
-    <a href="resume.pdf" class="resume-fab" download aria-label="Download Resume">
-        <i class="fas fa-file-pdf"></i>
-        <span>Resume</span>
-    </a>
 
     <script src="script.js"></script>
 </body>
