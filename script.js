@@ -162,8 +162,12 @@ function calculateDuration(startDate, endDate = null) {
 function updateCurrentRoleDuration() {
     const currentRoleDuration = document.querySelector('#tab1 .duration');
     if (!currentRoleDuration) return;
-    const duration = calculateDuration('2025-01-01');
-    currentRoleDuration.textContent = `Jan 2025 — Present · ${duration}`;
+    const startDate = '2027-01-01';
+    if (new Date() < parseLocalDate(startDate)) {
+        currentRoleDuration.textContent = 'Starting Jan 2027';
+        return;
+    }
+    currentRoleDuration.textContent = `Jan 2027 — Present · ${calculateDuration(startDate)}`;
 }
 
 updateCurrentRoleDuration();
